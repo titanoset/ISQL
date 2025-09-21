@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-dark-200 dark:border-dark-1000;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-white dark:bg-dark-900 text-dark-900 dark:text-white font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  /* Убеждаемся, что все интерактивные элементы работают в темной теме */
+  button, input, select, textarea {
+    @apply transition-colors duration-200;
+  }
+  
+  /* Исправляем проблемы с z-index в темной теме */
+  .dark .fixed, .dark .absolute, .dark .relative {
+    z-index: auto;
+  }
+  
+  /* Убеждаемся, что все элементы остаются интерактивными в темной теме */
+  .dark button, .dark input, .dark select, .dark textarea, .dark a {
+    pointer-events: auto;
+  }
+  
+  /* Исправляем проблемы с перекрытием элементов */
+  .dark .card, .dark .modal-overlay, .dark .modal-content {
+    position: relative;
+    z-index: 10;
+  }
+  
+  /* Убеждаемся, что модальные окна работают в темной теме */
+  .dark .modal-overlay {
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+  }
+  
+  .dark .modal-panel {
+    background-color: #1c1c1c;
+    border-color: #333333;
+  }
+  
+  /* Исправляем проблемы с навигацией в темной теме */
+  .nav-link {
+    @apply flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors;
+  }
+  
+  .nav-link-inactive {
+    @apply text-dark-500 hover:text-dark-700 dark:text-dark-400 dark:hover:text-dark-200 hover:bg-dark-50 dark:hover:bg-dark-800;
+  }
+  
+  .nav-link-active {
+    @apply text-brand-600 bg-brand-50 dark:text-brand-500 dark:bg-brand-900/20;
+  }
+  
+  .dark .nav-link:hover {
+    color: #6dcc93;
+    background-color: rgba(109, 204, 147, 0.1);
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-100 dark:bg-dark-800;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-300 dark:bg-dark-600 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-400 dark:bg-brand-500;
+  }
+}
+
+@layer components {
+  /* Supabase-inspired button styles */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply btn bg-brand-500 text-white hover:bg-brand-600 focus:ring-brand-500 shadow-soft hover:shadow-medium;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-dark-100 dark:bg-dark-800 text-dark-900 dark:text-white hover:bg-dark-200 dark:hover:bg-dark-700 focus:ring-dark-500 border border-dark-200 dark:border-dark-1000;
+  }
+  
+  .btn-outline {
+    @apply btn bg-transparent text-brand-500 hover:bg-brand-50 dark:hover:bg-brand-900/20 focus:ring-brand-500 border border-brand-300 dark:border-brand-700;
+  }
+  
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 shadow-soft hover:shadow-medium;
+  }
+  
+  .btn-success {
+    @apply btn bg-brand-500 text-white hover:bg-brand-600 focus:ring-brand-500 shadow-soft hover:shadow-medium;
+  }
+  
+  .btn-warning {
+    @apply btn bg-yellow-500 text-white hover:bg-yellow-600 focus:ring-yellow-400 shadow-soft hover:shadow-medium;
+  }
+  
+  .btn-ghost {
+    @apply btn bg-transparent text-dark-600 dark:text-dark-300 hover:bg-dark-100 dark:hover:bg-dark-800 focus:ring-dark-500;
+  }
+  
+  /* Input styles */
+  .input {
+    @apply block w-full px-3 py-2 text-sm border border-dark-200 dark:border-dark-1000 rounded-lg bg-white dark:bg-dark-800 text-dark-900 dark:text-white placeholder-dark-400 dark:placeholder-dark-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all duration-200;
+  }
+  
+  .input-error {
+    @apply border-red-300 dark:border-red-700 focus:ring-red-500;
+  }
+  
+  /* Card styles */
+  .card {
+    @apply bg-white dark:bg-dark-800 border border-dark-200 dark:border-dark-1000 rounded-xl shadow-soft hover:shadow-medium transition-all duration-200;
+  }
+  
+  .card-header {
+    @apply px-6 py-4 border-b border-dark-200 dark:border-dark-1000;
+  }
+  
+  .card-body {
+    @apply px-6 py-4;
+  }
+  
+  .card-footer {
+    @apply px-6 py-4 border-t border-dark-200 dark:border-dark-1000 bg-dark-50 dark:bg-dark-900/50;
+  }
+  
+  /* Table styles */
+  .table {
+    @apply w-full text-sm text-left text-dark-900 dark:text-white;
+  }
+  
+  .table thead {
+    @apply bg-dark-50 dark:bg-dark-800;
+  }
+  
+  .table th {
+    @apply px-6 py-3 font-medium text-dark-500 dark:text-dark-400 uppercase tracking-wider text-xs;
+  }
+  
+  .table td {
+    @apply px-6 py-4 whitespace-nowrap text-sm;
+  }
+  
+  .table tbody tr {
+    @apply border-b border-dark-200 dark:border-dark-1000 hover:bg-dark-50 dark:hover:bg-dark-800/50 transition-colors duration-150;
+  }
+  
+  /* Badge styles */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-primary {
+    @apply badge bg-brand-100 text-brand-800 dark:bg-brand-900/20 dark:text-brand-300;
+  }
+  
+  .badge-success {
+    @apply badge bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-300;
+  }
+  
+  .badge-warning {
+    @apply badge bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-300;
+  }
+  
+  .badge-danger {
+    @apply badge bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-300;
+  }
+  
+  .badge-gray {
+    @apply badge bg-dark-100 text-dark-800 dark:bg-dark-700 dark:text-dark-300;
+  }
+  
+  /* Status indicators */
+  .status-online {
+    @apply w-2 h-2 bg-green-500 rounded-full;
+  }
+  
+  .status-offline {
+    @apply w-2 h-2 bg-red-500 rounded-full;
+  }
+  
+  .status-warning {
+    @apply w-2 h-2 bg-yellow-500 rounded-full;
+  }
+  
+  /* Loading states */
+  .loading-skeleton {
+    @apply animate-pulse bg-dark-200 dark:bg-dark-700 rounded;
+  }
+  
+  /* Navigation styles */
+  .nav-link {
+    @apply flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200;
+  }
+  
+  .nav-link-active {
+    @apply nav-link bg-brand-100 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300;
+  }
+  
+  .nav-link-inactive {
+    @apply nav-link text-dark-600 dark:text-dark-400 hover:bg-dark-100 dark:hover:bg-dark-800 hover:text-dark-900 dark:hover:text-white;
+  }
+  
+  /* Modal styles */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50;
+  }
+  
+  .modal-content {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4;
+  }
+  
+  .modal-panel {
+    @apply bg-white dark:bg-dark-800 rounded-xl shadow-hard max-w-lg w-full max-h-[90vh] overflow-y-auto;
+  }
+  
+  /* Form styles */
+  .form-group {
+    @apply space-y-2;
+  }
+  
+  .form-label {
+    @apply block text-sm font-medium text-dark-700 dark:text-dark-300;
+  }
+  
+  .form-error {
+    @apply text-sm text-red-600 dark:text-red-400 flex items-center;
+  }
+  
+  .form-help {
+    @apply text-sm text-dark-500 dark:text-dark-400;
+  }
+  
+  /* Code styles */
+  .code {
+    @apply font-mono text-sm bg-dark-100 dark:bg-dark-800 px-2 py-1 rounded;
+  }
+  
+  .code-block {
+    @apply font-mono text-sm bg-dark-100 dark:bg-dark-800 p-4 rounded-lg overflow-x-auto;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
